@@ -60,7 +60,7 @@ def _py2proto(value, v):
         diff = value - datetime.date(1970, 1, 1)
         v.date.date = diff.days
     elif type(value) is datetime.time:
-        v.time.time = (value.hour * 3600 + value.minute * 60 + value.second) * 1000 + value.microsecond * 10
+        v.time.time = (value.hour * 3600 + value.minute * 60 + value.second) * 1000 + value.microsecond // 1000
     elif type(value) is datetime.datetime:
         v.timestamp.timestamp = int(value.timestamp() * 1000)
     elif type(value) is str:
