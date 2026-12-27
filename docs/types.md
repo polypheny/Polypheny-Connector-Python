@@ -38,7 +38,7 @@ formats.
 | `float` | Double |
 | Finite `decimal.Decimal` | Big decimal |
 | `datetime.date` | Days since the Unix epoch |
-| `datetime.time` | Time of day. Use whole seconds for parameters. |
+| `datetime.time` | Time of day, with millisecond precision |
 | `datetime.datetime` | Unix epoch milliseconds. Naive datetimes use the process's local timezone. |
 | `str` | String |
 | `bytes` | Binary |
@@ -46,8 +46,7 @@ formats.
 | Nonempty `list` | List with recursively serialized elements |
 
 Use a timezone-aware datetime for consistent timestamp parameters across hosts.
-Use whole seconds for time parameters because the connector currently converts
-fractional seconds incorrectly.
+Time parameters are sent in milliseconds, so microseconds are cut off.
 
 A list or tuple passed as `params` contains positional arguments. For a single
 array parameter, pass a nonempty list as one element, such as `([1, 2, 3],)`.
